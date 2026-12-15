@@ -1,5 +1,10 @@
 # Classical ML Experimental Test Suite & Problem Statements
 
+
+Every model , or any of those working architecture comes with certain claims or cautions , and we the users , engineers or any architect of such models abide by it as if rules , this particular file (or group of files) attempt at discussing some of those guardrails into looking at or proving the guidelines that are stated in any model:---
+
+The adjoining code and point can be seen/verified from any of the adjoining links 
+
 ## Table of Contents
 
 - [1. Preprocessing & Data Leakage Rules](#1-preprocessing--data-leakage-rules)
