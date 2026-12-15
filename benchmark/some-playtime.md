@@ -1,7 +1,7 @@
 # Classical ML Experimental Test Suite & Problem Statements
 
 
-Every model , or any of those working architecture comes with certain claims or cautions , and we the users , engineers or any architect of such models abide by it as if rules , this particular file (or group of files) attempt at discussing some of those guardrails into looking at or proving the guidelines that are stated in any model:---
+Every model , or any of those working architecture comes with certain claims or cautions , and we the users , engineers or any architect of such models abide by it as if rules ,these give a good time working and understanding models and how they work and on the other hand , also helps in giving a presentable proof of study/work.. This particular file (or group of files) attempt at discussing some of those guardrails into looking at or proving the guidelines that are stated in any model:---
 
 The adjoining code and point can be seen/verified from any of the adjoining links 
 
