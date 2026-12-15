@@ -1,0 +1,104 @@
+# Classical ML Experimental Test Suite & Problem Statements
+
+## Table of Contents
+
+- [1. Preprocessing & Data Leakage Rules](#1-preprocessing--data-leakage-rules)
+  - [Scaling Sensitivity vs. Scale Invariance](#scaling-sensitivity-vs-scale-invariance)
+  - [Data Leakage Inflation](#data-leakage-inflation)
+- [2. Linear & Regularization Mechanics](#2-linear--regularization-mechanics)
+  - [Sparsity vs. Shrinkage (Lasso vs. Ridge)](#sparsity-vs-shrinkage-lasso-vs-ridge)
+  - [Polynomial Explosion & Overfitting](#polynomial-explosion--overfitting)
+- [3. Decision Boundary & Kernel Geometry](#3-decision-boundary--kernel-geometry)
+  - [Linear vs. Quadratic vs. Kernel Boundaries](#linear-vs-quadratic-vs-kernel-boundaries)
+  - [Curse of Dimensionality in k-NN](#curse-of-dimensionality-in-k-nn)
+- [4. Bias-Variance & Ensemble Dynamics](#4-bias-variance--ensemble-dynamics)
+  - [Single Tree Overfitting vs. Bagging Variance Reduction](#single-tree-overfitting-vs-bagging-variance-reduction)
+  - [AdaBoost Noise Sensitivity vs. Gradient Boosting](#adaboost-noise-sensitivity-vs-gradient-boosting)
+  - [LightGBM Leaf-Wise Overfitting on Small Data](#lightgbm-leaf-wise-overfitting-on-small-data)
+- [5. Clustering Shape & Density Assumptions](#5-clustering-shape--density-assumptions)
+  - [Spherical vs. Arbitrary vs. Varying-Density Clusters](#spherical-vs-arbitrary-vs-varying-density-clusters)
+- [6. Dimensionality Reduction Constraints](#6-dimensionality-reduction-constraints)
+  - [Sparse Matrix Destruction (PCA vs. TruncatedSVD)](#sparse-matrix-destruction-pca-vs-truncatedsvd)
+  - [Linear vs. Non-Linear Manifold Unfolding](#linear-vs-non-linear-manifold-unfolding)
+- [7. Anomaly Detection Assumptions](#7-anomaly-detection-assumptions)
+  - [Gaussian vs. Non-Gaussian Outlier Detection](#gaussian-vs-non-gaussian-outlier-detection)
+
+---
+
+## 1. Preprocessing & Data Leakage Rules
+
+### Scaling Sensitivity vs. Scale Invariance
+* **Case / Claim:** Distance, margin, gradient, and variance models (`k-NN`, `SVC`/`SVR`, `Ridge`/`Lasso`, `PCA`, `k-Means`, `DBSCAN`) fail or skew when features have different units, while tree ensembles (`RandomForest`, `XGBoost`, `LightGBM`) produce identical predictions with or without scaling.
+* **Test:** Multiply one feature column by `1000` (e.g., on the California Housing or Breast Cancer dataset) and compare validation scores with and without `StandardScaler` across both model families.
+
+### Data Leakage Inflation
+* **Case / Claim:** Fitting `StandardScaler` or `PCA` before `train_test_split` leaks test-set statistics into training and artificially inflates cross-validation scores.
+* **Test:** Compare cross-validation accuracy when scaling the full dataset prior to splitting versus wrapping `StandardScaler` inside a `sklearn.pipeline.Pipeline`.
+
+---
+
+## 2. Linear & Regularization Mechanics
+
+### Sparsity vs. Shrinkage (Lasso vs. Ridge)
+* **Case / Claim:** `Lasso` (L1) forces irrelevant feature coefficients to exact `0.0` (built-in feature selection), whereas `Ridge` (L2) shrinks all coefficients smoothly toward zero without eliminating them.
+* **Test:** Generate synthetic regression data (`make_regression` with `n_features=50, n_informative=5`) and count how many weights equal `0` in `Lasso.coef_` versus `Ridge.coef_`.
+
+### Polynomial Explosion & Overfitting
+* **Case / Claim:** High-degree `PolynomialRegression` without regularization or scaling causes numerical instability and severe overfitting (near-zero train error, high test error).
+* **Test:** Sweep `degree` from `1` to `10` on noisy sinusoidal data and compare train MSE versus validation MSE with and without `Ridge` regularization and `StandardScaler`.
+
+---
+
+## 3. Decision Boundary & Kernel Geometry
+
+### Linear vs. Quadratic vs. Kernel Boundaries
+* **Case / Claim:** `LogisticRegression` and `LDA` only draw straight hyperplanes; `QDA` draws curved quadratic boundaries; `SVC(kernel='rbf')` handles non-convex interleaved shapes.
+* **Test:** Benchmark `LogisticRegression`, `LDA`, `QDA`, and `SVC(kernel='rbf')` on `make_moons` and `make_circles` datasets and compare decision boundaries and accuracy.
+
+### Curse of Dimensionality in k-NN
+* **Case / Claim:** `k-NN` accuracy degrades rapidly as noisy/irrelevant dimensions increase because Euclidean distances between neighbors become nearly uniform.
+* **Test:** Take a 5-feature classification dataset, append 50 columns of pure Gaussian noise, and compare the accuracy drop of `k-NN` against `RandomForest` and `LogisticRegression(penalty='l1')`.
+
+---
+
+## 4. Bias-Variance & Ensemble Dynamics
+
+### Single Tree Overfitting vs. Bagging Variance Reduction
+* **Case / Claim:** An unpruned `DecisionTree` has high variance across different training splits, whereas `RandomForest` and `ExtraTrees` stabilize variance as `n_estimators` increases.
+* **Test:** Run 10-fold cross-validation and measure the **standard deviation** of accuracy across folds for an unpruned `DecisionTree` versus `RandomForest`.
+
+### AdaBoost Noise Sensitivity vs. Gradient Boosting
+* **Case / Claim:** `AdaBoost` degrades sharply when training labels contain noise or outliers because it keeps increasing sample weights on misclassified points.
+* **Test:** Flip 10% of training labels randomly and compare the score drop of `AdaBoost` against `RandomForest` and `HistGradientBoosting` / `XGBoost`.
+
+### LightGBM Leaf-Wise Overfitting on Small Data
+* **Case / Claim:** `LightGBM`'s leaf-wise tree growth overfits small datasets unless `num_leaves` and `min_child_samples` are constrained.
+* **Test:** Train `LightGBM` on a small dataset (<500 rows) with default `num_leaves=31` versus constrained `num_leaves=7, min_child_samples=20` and compare train vs. validation gap.
+
+---
+
+## 5. Clustering Shape & Density Assumptions
+
+### Spherical vs. Arbitrary vs. Varying-Density Clusters
+* **Case / Claim:** `k-Means` fails on non-convex shapes (concentric rings/moons); `DBSCAN` solves arbitrary shapes but struggles when clusters have vastly different densities; `HDBSCAN` handles varying densities.
+* **Test:** Run `k-Means`, `DBSCAN`, `HDBSCAN`, and `SpectralClustering` on `make_circles` and a synthetic multi-density blob dataset, scoring cluster recovery with `adjusted_rand_score`.
+
+---
+
+## 6. Dimensionality Reduction Constraints
+
+### Sparse Matrix Destruction (PCA vs. TruncatedSVD)
+* **Case / Claim:** Standard `PCA` centers data ($X - \mu$), turning a memory-efficient sparse TF-IDF matrix into a dense matrix, whereas `TruncatedSVD` preserves sparsity.
+* **Test:** Apply `PCA` versus `TruncatedSVD` on a `scipy.sparse` TF-IDF text matrix and measure peak RAM usage and execution time.
+
+### Linear vs. Non-Linear Manifold Unfolding
+* **Case / Claim:** `PCA` flattens curved 3D manifolds (like a Swiss Roll) by projecting shadows, whereas `UMAP` or `Isomap` unrolls the manifold cleanly.
+* **Test:** Project `sklearn.datasets.make_swiss_roll` into 2D using `PCA` versus `Isomap` / `UMAP` and check whether the continuous manifold color gradient stays separated.
+
+---
+
+## 7. Anomaly Detection Assumptions
+
+### Gaussian vs. Non-Gaussian Outlier Detection
+* **Case / Claim:** `EllipticEnvelope` works well only when normal data is unimodal Gaussian, whereas `IsolationForest` and `LOF` detect outliers in multimodal or non-Gaussian distributions.
+* **Test:** Inject 5% synthetic outliers into a multi-cluster dataset and compare F1-scores across `EllipticEnvelope`, `IsolationForest`, and `LocalOutlierFactor`.
