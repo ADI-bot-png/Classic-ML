@@ -1,0 +1,69 @@
+import pandas as pd
+import warnings
+warnings.filterwarnings("ignore", category=UserWarning)
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler,LabelEncoder
+from sklearn.svm import SVC
+from sklearn.neighbors import KNeighborsClassifier
+from xgboost import XGBClassifier
+from lightgbm import LGBMClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import cross_val_score
+
+
+# 1. Load data
+data = pd.read_csv("Iris.csv")
+x = data[["SepalLengthCm", "SepalWidthCm", "PetalLengthCm", "PetalWidthCm"]]
+y = LabelEncoder().fit_transform(data["Species"])
+
+# 2. Split into train and test sets
+x_train, x_test, y_train, y_test = train_test_split(x, y, stratify= y,test_size=0.3, random_state=1)
+
+# 3. Build and train SVM pipeline
+svm = make_pipeline(StandardScaler(), SVC(kernel="linear"))
+svm.fit(x_train, y_train)
+
+knn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors= 4))
+knn.fit(x_train,y_train)
+
+
+xgb= make_pipeline(StandardScaler(), XGBClassifier(
+    n_estimators=100,
+    learning_rate=0.05,
+    max_depth=3,
+    random_state=42))
+xgb.fit(x_train,y_train)
+
+lgbm = make_pipeline(StandardScaler(),LGBMClassifier(
+    n_estimators=100,
+    learning_rate=0.05,
+    num_leaves=7,
+    random_state=42,
+    verbose = -1))
+lgbm.fit(x_train, y_train)
+
+
+y_predsvm = svm.predict(x_test)
+y_predknn = knn.predict(x_test)
+y_predxgb = xgb.predict(x_test)
+y_predlgbm= lgbm.predict(x_test)
+
+scoressvm = cross_val_score(svm, x, y, cv=5)
+scoresknn = cross_val_score(knn,x,y,cv=5)
+scoresxgb = cross_val_score(xgb,x,y,cv = 5)
+scoreslgbm = cross_val_score(lgbm,x,y,cv = 5)
+
+
+models = {
+    "SVM": svm,
+    "k-NN": knn,
+    "XGBoost": xgb,
+    "LightGBM": lgbm,
+}
+
+for name, model in models.items():
+    scores = cross_val_score(model, x_train, y_train, cv=5, scoring="accuracy")
+    print(f"{name} | Mean Val Accuracy: {scores.mean():.4f} (±{scores.std():.4f})")
+
+print("Final Test Accuracy (SVM):", round(accuracy_score(y_test, y_predsvm), 4))
