@@ -1,3 +1,5 @@
+#This is the the code that is used to demonstrate how validation and final accuracy is altered if the model preprocessors get leaked into the whole dataset
+
 import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.metrics import accuracy_score
@@ -11,7 +13,7 @@ data = pd.read_csv("Iris.csv")
 x = data[["SepalLengthCm", "SepalWidthCm", "PetalLengthCm", "PetalWidthCm"]]
 y = LabelEncoder().fit_transform(data["Species"])
 
-
+#Here the x is passed through standardscaler, pca before splitting
 x_leaky = StandardScaler().fit_transform(x)
 x_leaky = PCA(n_components=2, random_state=40).fit_transform(x_leaky)
 
@@ -29,7 +31,7 @@ print("--- LEAKY (PCA Before Split) ---")
 print(f"Mean CV Score:  {round(score_l.mean(), 5)}")
 print(f"Final Accuracy: {round(accuracy_score(y_test_l, y_pred_l), 5)}\n")
 
-
+#This is the normal Recommended way 
 x_train, x_test, y_train, y_test = train_test_split(
     x, y, stratify=y, test_size=0.4, random_state=29
 )
