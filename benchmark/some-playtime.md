@@ -38,10 +38,10 @@ The adjoining code and point can be seen/verified from any of the adjoining link
 * **Test:** Multiply one feature column by `1000` (e.g., on the California Housing or Breast Cancer dataset) and compare validation scores with and without `StandardScaler` across both model families.
 
   
-* **Result:** On using StandardScaler() , SVM-RBF was the most efficient one , but after removing it , the distance based or margon based models collapse whereas , there are no sign degradation in tree ensembles , For code reference:
+* **Result:** On using StandardScaler() , SVM-RBF was the most efficient one , but after removing it , the distance based or margon based models collapse whereas , there are no sign degradation in tree ensembles , For [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/preprocessnddataleak/sscalerimp.py):
 <p align="center">
-  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-16%20153012.png" width="70%">
-  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-16%20153101.png" width="70%">
+  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-16%20153012.png" width="48%">
+  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-16%20153101.png" width="48%">
 
 </p>
   
