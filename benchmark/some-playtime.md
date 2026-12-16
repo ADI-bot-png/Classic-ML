@@ -50,6 +50,14 @@ The adjoining code and point can be seen/verified from any of the adjoining link
 * **Case / Claim:** Fitting `StandardScaler` or `PCA` before `train_test_split` leaks test-set statistics into training and artificially inflates cross-validation scores.
 * **Test:** Compare cross-validation accuracy when scaling the full dataset prior to splitting versus wrapping `StandardScaler` inside a `sklearn.pipeline.Pipeline`.
 
+* **Result:** Yes , by proof , Fitting `StandardScaler` or `PCA` before `train_test_split` leaks test-set statistics into training , it inflates the cross-validation and hence the whole accuracy , for [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/preprocessnddataleak/dataleak.py)
+  
+<p align="center">
+  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-16%20193155.png image" width="70%">
+  
+
+</p>
+
 ---
 
 ## 2. Linear & Regularization Mechanics
