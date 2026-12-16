@@ -1,5 +1,5 @@
 #This code snippet takes the iris dataset(from the csv file) and calculates the validation scores (startifiedkfolds) for pipelines containing Stansdardscaler 
-#and will generate as stable and expected behaviour of the ml models 
+#and will generate as stable and expected behaviour of the ml models , this shows the use of StandardScaler() , the effect of it
 
 
 import pandas as pd
@@ -16,15 +16,16 @@ from sklearn.metrics import accuracy_score
 from sklearn.model_selection import cross_val_score
 
 
-# 1. Load data
+
 data = pd.read_csv("Iris.csv")
+data["SepalLengthCm"] *= 100000   #Introduction to the problem
 x = data[["SepalLengthCm", "SepalWidthCm", "PetalLengthCm", "PetalWidthCm"]]
 y = LabelEncoder().fit_transform(data["Species"])
 
-# 2. Split into train and test sets
+
 x_train, x_test, y_train, y_test = train_test_split(x, y, stratify= y,test_size=0.3, random_state=1)
 
-# 3. Build and train SVM pipeline
+
 svm = make_pipeline(StandardScaler(), SVC(kernel="linear"))
 svm.fit(x_train, y_train)
 
