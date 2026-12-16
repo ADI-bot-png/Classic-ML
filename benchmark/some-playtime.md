@@ -37,6 +37,11 @@ The adjoining code and point can be seen/verified from any of the adjoining link
 * **Case / Claim:** Distance, margin, gradient, and variance models (`k-NN`, `SVC`/`SVR`, `Ridge`/`Lasso`, `PCA`, `k-Means`, `DBSCAN`) fail or skew when features have different units, while tree ensembles (`RandomForest`, `XGBoost`, `LightGBM`) produce identical predictions with or without scaling.
 * **Test:** Multiply one feature column by `1000` (e.g., on the California Housing or Breast Cancer dataset) and compare validation scores with and without `StandardScaler` across both model families.
 
+  
+* **Result:** On using StandardScaler() , SVM-RBF was the most efficient one , but after removing it , the distance based or margon based models collapse whereas , there are no sign degradation in tree ensembles , For reference:
+
+  
+
 ### Data Leakage Inflation
 * **Case / Claim:** Fitting `StandardScaler` or `PCA` before `train_test_split` leaks test-set statistics into training and artificially inflates cross-validation scores.
 * **Test:** Compare cross-validation accuracy when scaling the full dataset prior to splitting versus wrapping `StandardScaler` inside a `sklearn.pipeline.Pipeline`.
