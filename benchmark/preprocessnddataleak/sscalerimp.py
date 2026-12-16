@@ -1,5 +1,5 @@
 #This code snippet takes the iris dataset(from the csv file) and calculates the validation scores (startifiedkfolds) for pipelines containing Stansdardscaler 
-#whereas and will generate as stable and expected behaviour of the ml models 
+#and will generate as stable and expected behaviour of the ml models 
 
 
 import pandas as pd
