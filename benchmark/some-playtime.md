@@ -53,7 +53,7 @@ The adjoining code and point can be seen/verified from any of the adjoining link
 * **Result:** Yes , by proof , Fitting `StandardScaler` or `PCA` before `train_test_split` leaks test-set statistics into training , it inflates the cross-validation and hence the whole accuracy , for [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/preprocessnddataleak/dataleak.py)
   
 <p align="center">
-  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-16%20193155.png image" width="70%">
+  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-16%20193155.png" width="70%">
   
 
 </p>
