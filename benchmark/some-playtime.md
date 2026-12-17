@@ -66,6 +66,15 @@ The adjoining code and point can be seen/verified from any of the adjoining link
 * **Case / Claim:** `Lasso` (L1) forces irrelevant feature coefficients to exact `0.0` (built-in feature selection), whereas `Ridge` (L2) shrinks all coefficients smoothly toward zero without eliminating them.
 * **Test:** Generate synthetic regression data (`make_regression` with `n_features=50, n_informative=5`) and count how many weights equal `0` in `Lasso.coef_` versus `Ridge.coef_`.
 
+* **Result:**Lasso shrinks coefficients to exact zero because its L1 penalty (\(\vert{}\beta\vert{}\)) applies a constant force toward zero regardless of how small a coefficient gets, whereas Ridge's L2 penalty (β²) weakens as coefficients approach zero, causing them to shrink asymptotically without ever reaching it, and this is further proved  [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/preprocessnddataleak/dataleak.py)
+  
+<p align="center">
+  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-17%20150633.png" width="70%">
+  
+
+</p>
+
+
 ### Polynomial Explosion & Overfitting
 * **Case / Claim:** High-degree `PolynomialRegression` without regularization or scaling causes numerical instability and severe overfitting (near-zero train error, high test error).
 * **Test:** Sweep `degree` from `1` to `10` on noisy sinusoidal data and compare train MSE versus validation MSE with and without `Ridge` regularization and `StandardScaler`.
