@@ -80,6 +80,17 @@ The adjoining code and point can be seen/verified from any of the adjoining link
 * **Case / Claim:** High-degree `PolynomialRegression` without regularization or scaling causes numerical instability and severe overfitting (near-zero train error, high test error).
 * **Test:** Sweep `degree` from `1` to `10` on noisy sinusoidal data and compare train MSE versus validation MSE with and without `Ridge` regularization and `StandardScaler`.
 
+* **Result:** High-degree polynomial terms ($x^{31}$) grow exponentially huge ($3^{31} \approx 6.17 \times 10^{14}$), creating severe numerical ill-conditioning and wild Runge's phenomenon oscillations between training points (`Val MSE = 3405.53`).
+Adding `StandardScaler` normalizes every power term to unit variance so large exponents cannot numerically overwhelm the solver.
+Pairing it with `Ridge` regularization shrinks high-degree coefficients toward zero, suppressing wild oscillations and keeping validation error low (`Val MSE = 0.0834`). for [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/leakyndregularize/polyfeatures.py)
+  
+<p align="center">
+  <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-17%20180140.png" width="60%">
+  
+
+</p>
+
+
 ---
 
 ## 3. Decision Boundary & Kernel Geometry
