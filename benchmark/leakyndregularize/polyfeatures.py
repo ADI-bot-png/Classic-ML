@@ -1,3 +1,7 @@
+#This code here , is a script that demonstrates the effectiveness of having a regularization and scaler 
+#
+
+
 import numpy as np
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.metrics import mean_squared_error
