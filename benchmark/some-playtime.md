@@ -66,7 +66,9 @@ The adjoining code and point can be seen/verified from any of the adjoining link
 * **Case / Claim:** `Lasso` (L1) forces irrelevant feature coefficients to exact `0.0` (built-in feature selection), whereas `Ridge` (L2) shrinks all coefficients smoothly toward zero without eliminating them.
 * **Test:** Generate synthetic regression data (`make_regression` with `n_features=50, n_informative=5`) and count how many weights equal `0` in `Lasso.coef_` versus `Ridge.coef_`.
 
-* **Result:**Lasso shrinks coefficients to exact zero because its L1 penalty (\(\vert{}\beta\vert{}\)) applies a constant force toward zero regardless of how small a coefficient gets, whereas Ridge's L2 penalty (β²) weakens as coefficients approach zero, causing them to shrink asymptotically without ever reaching it, and this is further proved  [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/leakyndregularize/lassondridgecoef.py)
+* **Result:** Lasso shrinks coefficients to exact zero because its L1 penalty applies a constant force toward zero regardless of how small a coefficient gets, whereas Ridge's L2 penalty (β²) weakens as coefficients approach zero, causing them to shrink asymptotically without ever reaching it, and this is further proved
+  here by having a synthetic data (regression) with 8 informative and rest non informative , and we see that lasso coefficients have only 8 informative non-zero coefs and ridge has all not equal to 0
+  [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/leakyndregularize/lassondridgecoef.py)
   
 <p align="center">
   <img src="https://github.com/ADI-bot-png/Material-Support-to-Qhubb/blob/main/Screenshot%202026-12-17%20150633.png" width="60%">
