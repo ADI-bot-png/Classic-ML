@@ -99,7 +99,7 @@ Pairing it with `Ridge` regularization shrinks high-degree coefficients toward z
 * **Case / Claim:** `LogisticRegression` and `LDA` only draw straight hyperplanes; `QDA` draws curved quadratic boundaries; `SVC(kernel='rbf')` handles non-convex interleaved shapes.
 * **Test:** Benchmark `LogisticRegression`, `LDA`, `QDA`, and `SVC(kernel='rbf')` on `make_moons` and `make_circles` datasets and compare decision boundaries and accuracy.
 
-* **Result:** **Conclusion:** Linear models (`LogisticRegression` and `LDA`) draw straight hyperplanes, which underfit `make_moons` and fail completely on `make_circles` because one class encloses the other. `QDA` bends into a single quadratic curve that solves `make_circles` by encircling the inner ring, but still cannot bend twice into the S-shape needed for `make_moons`. `SVC(kernel='rbf')` successfully solves both datasets because its radial basis kernel wraps flexibly around non-convex, interleaved shapes, For [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/decboundnd/decisionboundaries.py):
+* **Result:**  Linear models (`LogisticRegression` and `LDA`) draw straight hyperplanes, which underfit `make_moons` and fail completely on `make_circles` because one class encloses the other. `QDA` bends into a single quadratic curve that solves `make_circles` by encircling the inner ring, but still cannot bend twice into the S-shape needed for `make_moons`. `SVC(kernel='rbf')` successfully solves both datasets because its radial basis kernel wraps flexibly around non-convex, interleaved shapes, For [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/decboundnd/decisionboundaries.py):
 <p align="center">
   <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20181000.png" width="70%">
   <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20181147.png" width="70%">
@@ -111,6 +111,16 @@ Pairing it with `Ridge` regularization shrinks high-degree coefficients toward z
 * **Case / Claim:** `k-NN` accuracy degrades rapidly as noisy/irrelevant dimensions increase because Euclidean distances between neighbors become nearly uniform.
 * **Test:** Take a 5-feature classification dataset, append 50 columns of pure Gaussian noise, and compare the accuracy drop of `k-NN` against `RandomForest` and `LogisticRegression(penalty='l1')`.
 
+* **Result:**
+
+* KNN Collapsed (96.25% → 62.5%): Suffers from the **curse of dimensionality**—Euclidean distance weighs all 55 columns equally, so the 50 random noise features drown out the 5 informative ones.
+* Logistic Regression Stayed Strong (80.0% → 84.17%): Using `penalty="l1"` (Lasso) acts as automatic feature selection, shrinking the 50 noise weights to zero. (The slight accuracy bump is simply due to different unseeded `make_classification` and `train_test_split` runs).
+* Random Forest Dropped Slightly (94.58% → 87.5%): Each tree split samples only $\sqrt{55} \approx 7$ random features, occasionally picking mostly noise columns and making weaker splits.
+ For [code reference]():
+<p align="center">
+  <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20202632.png" width="70%">
+
+</p>
 ---
 
 ## 4. Bias-Variance & Ensemble Dynamics
