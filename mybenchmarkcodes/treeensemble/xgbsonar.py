@@ -1,0 +1,24 @@
+import pandas as pd
+from xgboost import XGBClassifier
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import accuracy_score
+
+data = pd.read_csv('sonar data.csv', header=None)
+y = LabelEncoder().fit_transform(data.pop(data.columns[-1]))
+x = data
+
+model = XGBClassifier(
+    n_estimators=150,
+    learning_rate=0.05,
+    max_depth=3,          
+    subsample=0.8,       
+    colsample_bytree=0.5,
+    random_state=42
+)
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(model, x, y, cv=cv, scoring="accuracy")
+print(f"5-Fold CV Accuracy: {scores.mean():.4f} ± {scores.std():.4f}")
+model.fit(x,y)
+print(accuracy_score(y,model.predict(x)))
