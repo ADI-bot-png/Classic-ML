@@ -1,3 +1,6 @@
+#This is the code snippet that is used for the given task , it shows how meaningless noise disrupts and degrades the working of distance based models like knn
+
+
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.datasets import make_classification
