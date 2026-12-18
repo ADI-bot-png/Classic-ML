@@ -25,7 +25,6 @@ print(accuracy_score(y,model.predict(x)))
 
 n_trees = model.get_booster().num_boosted_rounds()
 
-# Total nodes (splits + leaves) across all trees
 trees_df = model.get_booster().trees_to_dataframe()
 total_nodes = len(trees_df)
 total_leaves = len(trees_df[trees_df["Feature"] == "Leaf"])
