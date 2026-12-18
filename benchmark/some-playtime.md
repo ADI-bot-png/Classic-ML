@@ -101,8 +101,8 @@ Pairing it with `Ridge` regularization shrinks high-degree coefficients toward z
 
 * **Result:** **Conclusion:** Linear models (`LogisticRegression` and `LDA`) draw straight hyperplanes, which underfit `make_moons` and fail completely on `make_circles` because one class encloses the other. `QDA` bends into a single quadratic curve that solves `make_circles` by encircling the inner ring, but still cannot bend twice into the S-shape needed for `make_moons`. `SVC(kernel='rbf')` successfully solves both datasets because its radial basis kernel wraps flexibly around non-convex, interleaved shapes, For [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/decboundnd/decisionboundaries.py):
 <p align="center">
-  <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20181000.png" width="48%">
-  <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20181147.png" width="48%">
+  <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20181000.png" width="60%">
+  <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20181147.png" width="60%">
 
 </p>
   
