@@ -116,7 +116,7 @@ Pairing it with `Ridge` regularization shrinks high-degree coefficients toward z
 * KNN Collapsed (96.25% → 62.5%): Suffers from the **curse of dimensionality**—Euclidean distance weighs all 55 columns equally, so the 50 random noise features drown out the 5 informative ones.
 * Logistic Regression Stayed Strong (80.0% → 84.17%): Using `penalty="l1"` (Lasso) acts as automatic feature selection, shrinking the 50 noise weights to zero. (The slight accuracy bump is simply due to different unseeded `make_classification` and `train_test_split` runs).
 * Random Forest Dropped Slightly (94.58% → 87.5%): Each tree split samples only $\sqrt{55} \approx 7$ random features, occasionally picking mostly noise columns and making weaker splits.
- For [code reference]():
+ For [code reference](https://github.com/ADI-bot-png/Classic-ML/blob/main/benchmark/decboundnd/curseofdimension.py):
 <p align="center">
   <img src="https://github.com/ADI-bot-png/Material-Factory/blob/main/Screenshot%202026-12-18%20202632.png" width="70%">
 
