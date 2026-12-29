@@ -1,7 +1,7 @@
 import pandas as pd
 from sklearn.compose import make_column_selector, make_column_transformer
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.model_selection import cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -52,6 +52,9 @@ model = svm.named_steps["SVM"]
 y_predt = svm.predict(x_train)
 y_predv = svm.predict(x_val)
 
+y_scoret = svm.decision_function(x_train)
+y_scorev = svm.decision_function(x_val)
+
 scoret = cross_val_score(svm, x_train, y_train, cv=5)
 scorev = cross_val_score(svm, x_val, y_val, cv=5)
 n_params = model.dual_coef_.size + model.intercept_.size
@@ -60,7 +63,9 @@ print("Trainable parameters:", n_params)
 print("--training--")
 print(f"Mean CV Score:  {round(scoret.mean(), 5)}")
 print(f"Final Accuracy: {round(accuracy_score(y_train, y_predt), 5)}")
+print(f"ROC-AUC Score:  {round(roc_auc_score(y_train, y_scoret), 5)}")
 
 print("--validation--")
 print(f"Mean CV Score:  {round(scorev.mean(), 5)}")
 print(f"Final Accuracy: {round(accuracy_score(y_val, y_predv), 5)}")
+print(f"ROC-AUC Score:  {round(roc_auc_score(y_val, y_scorev), 5)}")
