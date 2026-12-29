@@ -2,7 +2,7 @@ from sklearn.svm import SVC
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.impute import SimpleImputer
 import pandas as pd
 import numpy as np
@@ -34,7 +34,6 @@ svm.fit(x_train,y_train)
 
 
 print(f'Train error {1-accuracy_score(y_train,svm.predict(x_train))}')
+print(f'Train ROC-AUC {roc_auc_score(y_train,svm.decision_function(x_train))}')
 print(f'Validation error {1-accuracy_score(y_val,svm.predict(x_val))}')
-
-
-
+print(f'Validation ROC-AUC {roc_auc_score(y_val,svm.decision_function(x_val))}')
