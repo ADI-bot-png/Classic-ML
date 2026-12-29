@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import make_column_selector, make_column_transformer
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.model_selection import cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -42,10 +42,10 @@ model = Pipeline([
     n_estimators=70,
     max_depth=2,
     learning_rate=0.04,
-    subsample=0.6,  # Train each tree on 80% of rows
-    colsample_bytree=0.8,  # Sample 80% of features per tree
-    min_child_weight=5,  # Require at least 5 samples per leaf
-    reg_lambda=3.0,  # Stronger L2 weight penalty
+    subsample=0.6,  
+    colsample_bytree=0.8,  
+    min_child_weight=5,  
+    reg_lambda=3.0,  
     random_state=42
 ))
 ,
@@ -54,7 +54,7 @@ model = Pipeline([
 model.fit(x_train, y_train)
 print()
 
-# Unwrap the XGBClassifier inside your Pipeline
+
 xgb_step = model.named_steps["model"]
 
 n_trees = xgb_step.get_booster().num_boosted_rounds()
@@ -65,5 +65,8 @@ total_leaves = len(trees_df[trees_df["Feature"] == "Leaf"])
 print(f"Trees: {n_trees} | Total nodes: {total_nodes} | Leaf weights: {total_leaves}")
 
 print("5-Fold CV Accuracy:", round(cross_val_score(model, x_train, y_train, cv=3).mean(), 4))
+print("5-Fold CV ROC-AUC:", round(cross_val_score(model, x_train, y_train, cv=3, scoring="roc_auc").mean(), 4))
 print("Final Test Accuracy:", round(accuracy_score(y_test, model.predict(x_test)), 4))
+print("Final Test ROC-AUC:", round(roc_auc_score(y_test, model.predict_proba(x_test)[:, 1]), 4))
 print("Final Train Accuracy:", round(accuracy_score(y_train, model.predict(x_train)), 4))
+print("Final Train ROC-AUC:", round(roc_auc_score(y_train, model.predict_proba(x_train)[:, 1]), 4))
